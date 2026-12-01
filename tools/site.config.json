@@ -33,11 +33,6 @@
       "priority": 0.8
     },
     {
-      "file": "faq.html",
-      "nav": "faq",
-      "priority": 0.6
-    },
-    {
       "file": "contact.html",
       "nav": "contact",
       "priority": 0.8
