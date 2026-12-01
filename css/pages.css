@@ -150,3 +150,11 @@
 .notice code {
   font-size: 0.9em;
 }
+
+/* ---- Home: three service cards (two lines + packages) ----------------------- */
+@media (min-width: 64em) {
+  .service-grid--three > :nth-child(3) {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}

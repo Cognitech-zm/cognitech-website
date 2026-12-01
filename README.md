@@ -1,6 +1,6 @@
 # Cognitech Business Solutions — website
 
-The marketing website for **Cognitech Business Solutions**: a static, multi-page site that presents Cognitech's five service areas and turns visitors into enquiries. It's built with plain HTML, CSS and vanilla JavaScript. There's no framework and no build step, so it runs on any static host or ordinary web server.
+The marketing website for **Cognitech Business Solutions**: a static, multi-page site that presents Cognitech's two service lines (Regulatory Compliance & Corporate Governance, and IT Services: Digital Presence) and six retainer and bundle packages, and turns visitors into enquiries. It's built with plain HTML, CSS and vanilla JavaScript. There's no framework and no build step, so it runs on any static host or ordinary web server.
 
 > **Status: draft preview.** The layout, design system and functionality are complete. Most copy, and all pricing, portfolio, testimonial and contact details, are **placeholders**. See [What still needs real business information](#what-still-needs-real-business-information) before going live.
 
@@ -30,15 +30,12 @@ The marketing website for **Cognitech Business Solutions**: a static, multi-page
 ```
 cognitech-website/
 ├── index.html                       Homepage
-├── services.html                    Overview of all five services
+├── services.html                    Overview: both service lines + packages
 ├── services/
-│   ├── software-web-development.html
-│   ├── digital-growth-lead-generation.html
-│   ├── business-automation-crm.html
-│   ├── it-support-infrastructure.html
-│   └── ecommerce-payment-integration.html
+│   ├── regulatory-compliance.html   PACRA, ZRA, ZPPA, NAPSA, NHIMA, SOP review (9 services)
+│   └── it-digital-presence.html     Website, domain, business email, Google/WhatsApp Business, social media (6 services)
 ├── about.html
-├── pricing.html
+├── pricing.html                     Six retainer & bundle packages + individual service fees
 ├── faq.html
 ├── contact.html
 ├── assets/
@@ -92,7 +89,7 @@ Then open <http://localhost:8080>. VS Code's **Live Server** extension also work
 
 ## Shared header, footer and icons
 
-Every page contains its own copy of the header, footer and icon sprite. This keeps pages fast, readable without JavaScript and fully visible to search engines. To avoid editing 11 copies, the shared markup lives in `partials/`:
+Every page contains its own copy of the header, footer and icon sprite. This keeps pages fast, readable without JavaScript and fully visible to search engines. To avoid editing 8 copies, the shared markup lives in `partials/`:
 
 | Edit this | It replaces everything between these markers in each page |
 |---|---|
@@ -187,9 +184,9 @@ To replace a logo, keep the same file name, or update the `src` in the partial a
 - **Draft copy:** marketing text is written as realistic proposed copy, but it's still draft. Blocks that need review carry a `data-placeholder` attribute.
 - **Review outlines:** while `showPlaceholderMarkers: true` is set in `js/config.js`, every placeholder block has a dashed copper outline and a small "Draft preview" bar appears. The bar's button hides the outlines temporarily. **Set it to `false` before launch.**
 - **Badges:** visible `<span class="ph">…</span>` badges ("Draft copy", "Suggested highlight", "Add privacy notice") must be removed or replaced before launch.
-- **Pricing:** edit the three package cards and the add-on rows in `pricing.html`, and the three summary cards in the Pricing section of `index.html`. Remove the dashed "placeholders" notices once real, approved prices are in place.
+- **Pricing:** replace every `[PRICE]` in `pricing.html` (six package cards and the individual-service rows) and in the six package cards in the Pricing section of `index.html`. Remove the "Prices to be confirmed" notice once approved fees are in place.
 - **Portfolio and proof:** in `index.html`, replace the project rows, client logo slots, testimonial and metric cards with **real, verified, client-approved** content, or delete those sections.
-- **Service scope:** each service page has a "Proposed scope — for review" notice above its capability list. Confirm the capabilities before removing the notice.
+- **Service list:** service names, descriptions and package contents come from the action plan (Dec 2026): Regulatory #6–14, IT #1–6 and all six packages. The *Domain name registration* description is a stand-in (marked *Confirm description*) because the action plan has none.
 
 ## Configure Formspree (contact forms)
 
@@ -215,7 +212,7 @@ While the placeholder is in place, the forms still validate input, but **they do
    - Check the email arrives, and that it appears in the Formspree dashboard under **Submissions**.
    - Also try submitting with a field left empty, to confirm validation still works.
 
-Each submission includes `name`, `email`, `phone`, `message`, the `service` of interest (filled in automatically when a visitor arrives from a "Request a quote" link, e.g. `contact.html?service=business-automation-crm`) and the `page` it was sent from.
+Each submission includes `name`, `email`, `phone`, `message`, the `service` of interest (filled in automatically when a visitor arrives from a "Request a quote" link, e.g. `contact.html?service=regulatory-compliance` or `contact.html?service=package-payroll-compliance`) and the `page` it was sent from.
 
 **Security:** a Formspree form endpoint is meant to be public, so it is safe in frontend code. Never put API keys or account tokens in `js/config.js` or anywhere else in the site.
 
@@ -301,3 +298,5 @@ The draft was tested in headless Chromium (Playwright), served over a local web 
 **Dark mode (26 October 2026):** both themes were checked on all 11 pages at 1280px and 390px. axe-core found no WCAG A/AA or best-practice issues in either theme, there's no sideways scrolling or console errors, and the light theme is pixel-identical to before. The toggle switches theme, updates its label, and keeps the choice across pages; with no saved choice, the site follows the device setting live.
 
 **Not yet tested:** a **live Formspree submission**, which needs a real endpoint, and other browser engines (Safari/WebKit, Firefox).
+
+**Services update (1 December 2026):** the five original service areas were replaced with the current offering: Regulatory Compliance & Corporate Governance, IT Services: Digital Presence, and six retainer and bundle packages. All 8 pages were rechecked: every internal link, asset, icon and anchor resolves (794 references), each page has one `h1`, and there is no sideways scrolling or console error at 1280px and 390px.
