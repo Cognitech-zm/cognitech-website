@@ -535,6 +535,38 @@
   color: var(--text-muted);
 }
 
+.site-footer__brand .site-footer__slogan {
+  font-size: var(--fs-md);
+  font-weight: 750;
+  color: var(--text);
+}
+
+.site-footer__brand .site-footer__slogan span {
+  color: var(--copper-500);
+}
+
+.site-footer__brand .site-footer__slogan + p {
+  margin-top: var(--space-2);
+}
+
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-light);
+  border-radius: 50%;
+  color: var(--text);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.site-footer__social a:hover,
+.site-footer__social a:focus-visible {
+  color: var(--accent-text);
+  border-color: currentColor;
+}
+
 .site-footer h2 {
   margin-bottom: var(--space-4);
   font-size: var(--fs-xs);
