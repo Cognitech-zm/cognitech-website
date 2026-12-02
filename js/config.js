@@ -18,7 +18,7 @@ window.CognitechConfig = {
    * Optional WhatsApp number in international format, digits only,
    * e.g. "260970000000". When empty, WhatsApp buttons stay hidden.
    */
-  whatsappNumber: "260977781375",
+  whatsappNumber: "260571089156",
 
   /**
    * Outline every block marked data-placeholder and show the
